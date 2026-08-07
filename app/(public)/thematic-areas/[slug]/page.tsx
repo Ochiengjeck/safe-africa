@@ -22,9 +22,17 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
   const area = await prisma.thematicArea.findUnique({ where: { slug } });
-  return area
-    ? { title: area.title, description: area.tagline, alternates: { canonical: `/thematic-areas/${slug}` } }
-    : {};
+  if (!area) return {};
+
+  const images = area.coverImage ? [{ url: area.coverImage, alt: area.title }] : undefined;
+
+  return {
+    title: area.title,
+    description: area.tagline,
+    alternates: { canonical: `/thematic-areas/${slug}` },
+    openGraph: { title: area.title, description: area.tagline, url: `/thematic-areas/${slug}`, images },
+    twitter: { title: area.title, description: area.tagline, images: images?.map((image) => image.url) },
+  };
 }
 
 export default async function ThematicAreaPage(props: { params: Promise<{ slug: string }> }) {

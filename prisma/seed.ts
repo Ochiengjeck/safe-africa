@@ -595,7 +595,7 @@ async function main() {
     create: {
       id: 1,
       address: "MyOffice Space, 4th Floor, Suite 17, Greenhouse Mall, Ngong Road, Nairobi, Kenya",
-      poBox: "University of Nairobi, P.O. BOX 8028-00200, Nairobi, Kenya",
+      poBox: "P.O. BOX 8028-00200, Nairobi, Kenya",
       phone: "+254 742 322 296",
       email: "info@safeafrika.com",
       socialLinks: { linkedin: "", twitter: "", facebook: "" },

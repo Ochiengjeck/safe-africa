@@ -25,13 +25,18 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
   const project = await prisma.project.findUnique({ where: { slug } });
-  return project
-    ? {
-        title: project.title,
-        description: project.overview.slice(0, 160),
-        alternates: { canonical: `/projects/${slug}` },
-      }
-    : {};
+  if (!project) return {};
+
+  const description = project.overview.slice(0, 160);
+  const images = project.coverImage ? [{ url: project.coverImage, alt: project.title }] : undefined;
+
+  return {
+    title: project.title,
+    description,
+    alternates: { canonical: `/projects/${slug}` },
+    openGraph: { title: project.title, description, url: `/projects/${slug}`, images },
+    twitter: { title: project.title, description, images: images?.map((image) => image.url) },
+  };
 }
 
 export default async function ProjectPage(props: { params: Promise<{ slug: string }> }) {
