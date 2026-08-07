@@ -11,6 +11,7 @@ export const metadata = {
   title: "Media & Events",
   description:
     "Updates on conferences, workshops, training sessions, project launches, field activities, partnerships, and community impact initiatives from SAFE Africa.",
+  alternates: { canonical: "/media-events" },
 };
 
 export default async function MediaEventsPage() {

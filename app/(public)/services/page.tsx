@@ -12,6 +12,7 @@ export const metadata = {
   title: "Services",
   description:
     "Baseline & endline surveys, impact assessments, randomized studies, feasibility studies, financial advisory, WASH, livelihood analysis, data analytics, and more.",
+  alternates: { canonical: "/services" },
 };
 
 const ICON_COLORS = ["text-brand-leaf", "text-brand-orange-deep", "text-brand-gold", "text-brand-blue", "text-primary"];

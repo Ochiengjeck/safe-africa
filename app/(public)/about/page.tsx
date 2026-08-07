@@ -16,6 +16,7 @@ export const metadata = {
   title: "About Us",
   description:
     "SAFE Africa is a Kenya-registered research and consultancy firm supporting governments, development partners, NGOs, and private sector actors with evidence generation, evaluation, and advisory services.",
+  alternates: { canonical: "/about" },
 };
 
 type Overview = { paragraphs: string[] };

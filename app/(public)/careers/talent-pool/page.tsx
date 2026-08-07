@@ -5,6 +5,7 @@ export const metadata = {
   title: "Join Our Talent Pool",
   description:
     "Register your professional profile with SAFE Africa and be the first to hear about openings that match your expertise. No CV file needed — build your profile in the form.",
+  alternates: { canonical: "/careers/talent-pool" },
 };
 
 export default function TalentPoolPage() {

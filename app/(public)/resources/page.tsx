@@ -10,6 +10,7 @@ export const metadata = {
   title: "Resources",
   description:
     "Publications, technical reports, policy briefs, toolkits, and research outputs generated across SAFE Africa's thematic areas.",
+  alternates: { canonical: "/resources" },
 };
 
 const TYPE_LABELS: Record<string, string> = {

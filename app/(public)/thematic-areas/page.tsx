@@ -11,6 +11,7 @@ export const metadata = {
   title: "Thematic Areas",
   description:
     "SAFE Africa works across Agriculture, Food & Nutrition Systems; Girls' & Women's Empowerment; Youth Skills & Workforce Development; Climate Change & NRM; WASH; and Social Protection.",
+  alternates: { canonical: "/thematic-areas" },
 };
 
 export default async function ThematicAreasPage() {

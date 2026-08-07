@@ -11,6 +11,9 @@ import { CountUp } from "@/components/site/count-up";
 import { ArrowRight, Check } from "lucide-react";
 
 export const revalidate = 3600;
+export const metadata = {
+  alternates: { canonical: "/" },
+};
 
 type Hero = {
   title: string;

@@ -22,7 +22,9 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
   const area = await prisma.thematicArea.findUnique({ where: { slug } });
-  return area ? { title: area.title, description: area.tagline } : {};
+  return area
+    ? { title: area.title, description: area.tagline, alternates: { canonical: `/thematic-areas/${slug}` } }
+    : {};
 }
 
 export default async function ThematicAreaPage(props: { params: Promise<{ slug: string }> }) {

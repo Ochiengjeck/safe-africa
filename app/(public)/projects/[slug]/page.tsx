@@ -25,7 +25,13 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
   const project = await prisma.project.findUnique({ where: { slug } });
-  return project ? { title: project.title, description: project.overview.slice(0, 160) } : {};
+  return project
+    ? {
+        title: project.title,
+        description: project.overview.slice(0, 160),
+        alternates: { canonical: `/projects/${slug}` },
+      }
+    : {};
 }
 
 export default async function ProjectPage(props: { params: Promise<{ slug: string }> }) {

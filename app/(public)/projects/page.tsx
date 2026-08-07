@@ -12,6 +12,7 @@ export const metadata = {
   title: "Projects",
   description:
     "Selected assignments illustrating SAFE Africa's experience in survey implementation, evaluation, feasibility studies, and inclusive research.",
+  alternates: { canonical: "/projects" },
 };
 
 export default async function ProjectsPage(props: { searchParams: Promise<{ area?: string }> }) {

@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 
 const BASE = process.env.AUTH_URL?.startsWith("https")
   ? process.env.AUTH_URL
-  : "https://safeafrika.com";
+  : "https://www.safeafrika.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = ["", "/about", "/thematic-areas", "/services", "/projects", "/resources", "/careers", "/media-events", "/contact"];

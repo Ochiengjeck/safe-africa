@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { formatDate } from "@/lib/format";
+import { formatDate, stripHtml } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { RichTextContent } from "@/components/rich-text/content";
 import { ApplicationForm } from "./application-form";
@@ -23,7 +23,13 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
   const vacancy = await prisma.vacancy.findUnique({ where: { slug } });
-  return vacancy ? { title: `${vacancy.title} — Careers` } : {};
+  return vacancy
+    ? {
+        title: `${vacancy.title} — Careers`,
+        description: (vacancy.summary || stripHtml(vacancy.description)).slice(0, 160),
+        alternates: { canonical: `/careers/${slug}` },
+      }
+    : {};
 }
 
 export default async function VacancyPage(props: { params: Promise<{ slug: string }> }) {
@@ -37,8 +43,34 @@ export default async function VacancyPage(props: { params: Promise<{ slug: strin
   const resumeStrict = vacancy.resumeStrict || (vacancy.form?.resumeStrict ?? false);
   const resumeTemplateUrl = vacancy.resumeTemplateUrl || vacancy.form?.resumeTemplateUrl;
 
+  const jobPostingLd = vacancy.status === "OPEN" && {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: vacancy.title,
+    description: vacancy.description,
+    datePosted: vacancy.createdAt.toISOString(),
+    ...(vacancy.deadline && { validThrough: vacancy.deadline.toISOString() }),
+    employmentType: vacancy.type === "INTERNSHIP" ? "INTERN" : "FULL_TIME",
+    hiringOrganization: {
+      "@type": "Organization",
+      name: "SAFE Africa Ltd",
+      sameAs: "https://www.safeafrika.com",
+      logo: "https://www.safeafrika.com/safe-africa-logo.png",
+    },
+    jobLocation: {
+      "@type": "Place",
+      address: { "@type": "PostalAddress", addressLocality: vacancy.location, addressCountry: "KE" },
+    },
+  };
+
   return (
     <main className="mx-auto max-w-4xl px-4 py-14 sm:py-16">
+      {jobPostingLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingLd) }}
+        />
+      )}
       <Link href="/careers" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
         <ArrowLeft className="h-4 w-4" /> All vacancies
       </Link>

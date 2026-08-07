@@ -11,6 +11,7 @@ export const metadata = {
   title: "Careers",
   description:
     "Join SAFE Africa's multidisciplinary team of professionals in agriculture, environment, social protection, and socio-economic research.",
+  alternates: { canonical: "/careers" },
 };
 
 export default async function CareersPage() {

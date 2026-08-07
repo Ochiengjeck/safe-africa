@@ -7,6 +7,7 @@ export const revalidate = 3600;
 export const metadata = {
   title: "Contact Us",
   description: "Get in touch with SAFE Africa Ltd — Greenhouse Mall, Ngong Road, Nairobi, Kenya.",
+  alternates: { canonical: "/contact" },
 };
 
 export default async function ContactPage() {
