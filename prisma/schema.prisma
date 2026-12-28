@@ -30,6 +30,7 @@ enum ResourceType {
 enum VacancyType {
   JOB
   INTERNSHIP
+  CONSULTANCY
 }
 
 enum VacancyStatus {
@@ -202,6 +203,9 @@ model Vacancy {
   formId             String?
   resumeStrict       Boolean          @default(false)
   resumeTemplateUrl  String?
+  externalApply      Boolean          @default(false)
+  applyEmail         String?
+  applyInstructions  String?
   notifiedTalentPool Boolean          @default(false)
   applications       Application[]
   interviews         Interview[]

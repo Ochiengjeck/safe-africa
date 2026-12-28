@@ -5,7 +5,7 @@ import { formatDate, stripHtml } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { RichTextContent } from "@/components/rich-text/content";
 import { ApplicationForm } from "./application-form";
-import { defaultApplicationFields, type FormField } from "@/lib/careers/form-fields";
+import { defaultApplicationFields, vacancyTypeLabel, type FormField } from "@/lib/careers/form-fields";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export const revalidate = 600;
@@ -50,7 +50,8 @@ export default async function VacancyPage(props: { params: Promise<{ slug: strin
     description: vacancy.description,
     datePosted: vacancy.createdAt.toISOString(),
     ...(vacancy.deadline && { validThrough: vacancy.deadline.toISOString() }),
-    employmentType: vacancy.type === "INTERNSHIP" ? "INTERN" : "FULL_TIME",
+    employmentType:
+      vacancy.type === "INTERNSHIP" ? "INTERN" : vacancy.type === "CONSULTANCY" ? "CONTRACTOR" : "FULL_TIME",
     hiringOrganization: {
       "@type": "Organization",
       name: "SAFE Africa Ltd",
@@ -81,7 +82,7 @@ export default async function VacancyPage(props: { params: Promise<{ slug: strin
         </Badge>
       </div>
       <p className="mt-2 text-muted-foreground">
-        {vacancy.type === "JOB" ? "Job" : "Internship"} · {vacancy.location}
+        {vacancyTypeLabel(vacancy.type)} · {vacancy.location}
         {vacancy.deadline && <> · Apply by {formatDate(vacancy.deadline)}</>}
       </p>
 
@@ -90,13 +91,29 @@ export default async function VacancyPage(props: { params: Promise<{ slug: strin
       {vacancy.status === "OPEN" ? (
         <section className="mt-12 rounded-xl border bg-card p-6 shadow-sm sm:p-8">
           <h2 className="font-display text-xl font-semibold">Apply for this position</h2>
-          <ApplicationForm
-            vacancyId={vacancy.id}
-            fields={fields}
-            requireCv={requireCv}
-            resumeStrict={resumeStrict}
-            resumeTemplateUrl={resumeTemplateUrl}
-          />
+          {vacancy.externalApply ? (
+            <div className="mt-4 space-y-3">
+              {vacancy.applyInstructions && (
+                <p className="whitespace-pre-line text-muted-foreground">{vacancy.applyInstructions}</p>
+              )}
+              {vacancy.applyEmail && (
+                <a
+                  href={`mailto:${vacancy.applyEmail}`}
+                  className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                >
+                  {vacancy.applyEmail}
+                </a>
+              )}
+            </div>
+          ) : (
+            <ApplicationForm
+              vacancyId={vacancy.id}
+              fields={fields}
+              requireCv={requireCv}
+              resumeStrict={resumeStrict}
+              resumeTemplateUrl={resumeTemplateUrl}
+            />
+          )}
         </section>
       ) : (
         <div className="mt-12 rounded-xl border border-dashed p-8 text-center">

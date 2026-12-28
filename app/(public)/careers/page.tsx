@@ -4,6 +4,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
 import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/format";
+import { vacancyTypeLabel } from "@/lib/careers/form-fields";
 import { ArrowRight, Users } from "lucide-react";
 
 export const revalidate = 3600;
@@ -53,7 +54,7 @@ export default async function CareersPage() {
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="font-display text-base font-semibold group-hover:text-primary sm:text-lg">{vacancy.title}</h3>
-                          <Badge variant="secondary">{vacancy.type === "JOB" ? "Job" : "Internship"}</Badge>
+                          <Badge variant="secondary">{vacancyTypeLabel(vacancy.type)}</Badge>
                         </div>
                         {vacancy.summary && <p className="mt-1 text-sm text-muted-foreground">{vacancy.summary}</p>}
                         <p className="mt-1 text-sm text-muted-foreground">

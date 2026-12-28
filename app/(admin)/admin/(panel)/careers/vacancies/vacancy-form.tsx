@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { saveVacancy } from "@/lib/actions/careers";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Field, FormError } from "@/components/admin/field";
 import { SubmitButton } from "@/components/admin/submit-button";
 import { RichTextEditor } from "@/components/rich-text/editor";
@@ -16,6 +17,7 @@ export function VacancyForm({ vacancy, forms }: { vacancy?: Vacancy; forms: { id
   const [state, action] = useActionState(saveVacancy, null);
   const [formId, setFormId] = useState(vacancy?.formId ?? "");
   const [resumeStrict, setResumeStrict] = useState(vacancy?.resumeStrict ?? false);
+  const [externalApply, setExternalApply] = useState(vacancy?.externalApply ?? false);
 
   return (
     <form action={action} className="max-w-3xl space-y-5">
@@ -31,6 +33,7 @@ export function VacancyForm({ vacancy, forms }: { vacancy?: Vacancy; forms: { id
           <select id="type" name="type" defaultValue={vacancy?.type ?? "JOB"} className={SELECT_CLASS}>
             <option value="JOB">Job</option>
             <option value="INTERNSHIP">Internship</option>
+            <option value="CONSULTANCY">Consultancy</option>
           </select>
         </Field>
         <Field label="Location" name="location" state={state}>
@@ -62,29 +65,67 @@ export function VacancyForm({ vacancy, forms }: { vacancy?: Vacancy; forms: { id
         </select>
       </Field>
 
-      {/* Application form selection */}
+      {/* How candidates apply */}
       <div className="space-y-3 rounded-lg border bg-muted/30 p-4">
-        <Field label="Application form" name="formId" state={state}>
-          <select id="formId" name="formId" value={formId} onChange={(e) => setFormId(e.target.value)} className={SELECT_CLASS}>
-            <option value="">Default (standard application form)</option>
-            {forms.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.name}
-              </option>
-            ))}
-            <option value="__custom__">➕ Build a custom form for this vacancy…</option>
-          </select>
-        </Field>
-
-        {formId === "__custom__" && (
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            name="externalApply"
+            checked={externalApply}
+            onChange={(e) => setExternalApply(e.target.checked)}
+            className="h-4 w-4 rounded border-input"
+          />
+          Applicants apply <strong>externally</strong> (e.g. by email) instead of using the in-site form
+        </label>
+        {externalApply && (
           <div className="space-y-3">
-            <Field label="Custom form name" name="customFormName" state={state}>
-              <Input id="customFormName" name="customFormName" placeholder={`${vacancy?.title ?? "This role"} — application form`} />
+            <Field label="Application email" name="applyEmail" state={state}>
+              <Input
+                id="applyEmail"
+                name="applyEmail"
+                type="email"
+                defaultValue={vacancy?.applyEmail ?? ""}
+                placeholder="w.omondi@safeafrika.com"
+              />
             </Field>
-            <FormBuilder name="customFields" />
+            <Field label="How to apply (shown instead of the form)" name="applyInstructions" state={state}>
+              <Textarea
+                id="applyInstructions"
+                name="applyInstructions"
+                defaultValue={vacancy?.applyInstructions ?? ""}
+                rows={5}
+                placeholder="Send a CV of no more than two pages… Email it as one PDF to …, copying …, with the subject &quot;…&quot;, by …"
+              />
+            </Field>
           </div>
         )}
       </div>
+
+      {/* Application form selection */}
+      {!externalApply && (
+        <div className="space-y-3 rounded-lg border bg-muted/30 p-4">
+          <Field label="Application form" name="formId" state={state}>
+            <select id="formId" name="formId" value={formId} onChange={(e) => setFormId(e.target.value)} className={SELECT_CLASS}>
+              <option value="">Default (standard application form)</option>
+              {forms.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.name}
+                </option>
+              ))}
+              <option value="__custom__">➕ Build a custom form for this vacancy…</option>
+            </select>
+          </Field>
+
+          {formId === "__custom__" && (
+            <div className="space-y-3">
+              <Field label="Custom form name" name="customFormName" state={state}>
+                <Input id="customFormName" name="customFormName" placeholder={`${vacancy?.title ?? "This role"} — application form`} />
+              </Field>
+              <FormBuilder name="customFields" />
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Resume format */}
       <div className="space-y-3 rounded-lg border bg-muted/30 p-4">

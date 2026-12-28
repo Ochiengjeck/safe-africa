@@ -11,6 +11,7 @@ import { restoreItem } from "@/lib/actions/trash";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
+import { vacancyTypeLabel } from "@/lib/careers/form-fields";
 import type { Vacancy } from "@/lib/generated/prisma/client";
 
 type Row = Vacancy & { _count: { applications: number } };
@@ -19,7 +20,7 @@ const STATUS_VARIANT = { OPEN: "default", DRAFT: "secondary", CLOSED: "outline" 
 
 const columns: Column<Row>[] = [
   { key: "title", header: "Title", value: (v) => v.title, cell: (v) => <span className="block max-w-72 truncate font-medium">{v.title}</span> },
-  { key: "type", header: "Type", value: (v) => v.type, cell: (v) => (v.type === "JOB" ? "Job" : "Internship") },
+  { key: "type", header: "Type", value: (v) => v.type, cell: (v) => vacancyTypeLabel(v.type) },
   {
     key: "deadline",
     header: "Deadline",

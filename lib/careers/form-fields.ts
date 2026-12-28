@@ -12,6 +12,17 @@
  * (vacancyId, honeypot, cvUrl).
  */
 
+const VACANCY_TYPE_LABELS = {
+  JOB: "Job",
+  INTERNSHIP: "Internship",
+  CONSULTANCY: "Consultancy",
+} as const;
+
+/** Display label for a Vacancy.type value (JOB / INTERNSHIP / CONSULTANCY). */
+export function vacancyTypeLabel(type: keyof typeof VACANCY_TYPE_LABELS) {
+  return VACANCY_TYPE_LABELS[type];
+}
+
 export const FIELD_TYPES = [
   "section",
   "short_text",

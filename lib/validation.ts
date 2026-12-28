@@ -53,7 +53,7 @@ export const resourceSchema = z.object({
 export const vacancySchema = z.object({
   id,
   title: z.string().min(2).max(200),
-  type: z.enum(["JOB", "INTERNSHIP"]).default("JOB"),
+  type: z.enum(["JOB", "INTERNSHIP", "CONSULTANCY"]).default("JOB"),
   location: z.string().min(2).max(200),
   summary: z.string().max(500).optional(),
   deadline: optionalDate,
@@ -62,6 +62,9 @@ export const vacancySchema = z.object({
   formId: z.string().optional(),
   resumeStrict: checkbox,
   resumeTemplateUrl: z.string().url().optional(),
+  externalApply: checkbox,
+  applyEmail: z.string().email().optional(),
+  applyInstructions: z.string().max(2000).optional(),
 });
 
 // ——— Application forms (builder) ———
