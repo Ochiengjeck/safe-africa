@@ -206,6 +206,7 @@ model Vacancy {
   externalApply      Boolean          @default(false)
   applyEmail         String?
   applyInstructions  String?
+  attachmentUrl      String?
   notifiedTalentPool Boolean          @default(false)
   applications       Application[]
   interviews         Interview[]

@@ -11,7 +11,8 @@ type UploadFieldProps = {
     | "safe-africa/gallery"
     | "safe-africa/team"
     | "safe-africa/general"
-    | "safe-africa/cvs";
+    | "safe-africa/cvs"
+    | "safe-africa/vacancies";
   label?: string;
   accept?: string;
   defaultUrl?: string;

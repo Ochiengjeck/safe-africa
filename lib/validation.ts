@@ -65,6 +65,7 @@ export const vacancySchema = z.object({
   externalApply: checkbox,
   applyEmail: z.string().email().optional(),
   applyInstructions: z.string().max(2000).optional(),
+  attachmentUrl: z.string().url().optional(),
 });
 
 // ——— Application forms (builder) ———

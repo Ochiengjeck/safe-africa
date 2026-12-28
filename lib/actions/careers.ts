@@ -61,6 +61,7 @@ export async function saveVacancy(_prev: ActionState, formData: FormData): Promi
     slug,
     formId: resolvedFormId,
     resumeTemplateUrl: data.resumeTemplateUrl ?? null,
+    attachmentUrl: data.attachmentUrl ?? null,
   };
 
   if (id) await prisma.vacancy.update({ where: { id }, data: values });

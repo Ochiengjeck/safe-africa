@@ -9,6 +9,7 @@ const ALLOWED_FOLDERS = new Set([
   "safe-africa/team",
   "safe-africa/general",
   "safe-africa/cvs",
+  "safe-africa/vacancies",
 ]);
 
 export async function POST(request: Request) {

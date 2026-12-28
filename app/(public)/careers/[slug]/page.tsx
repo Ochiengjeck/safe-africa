@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { RichTextContent } from "@/components/rich-text/content";
 import { ApplicationForm } from "./application-form";
 import { defaultApplicationFields, vacancyTypeLabel, type FormField } from "@/lib/careers/form-fields";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download } from "lucide-react";
 
 export const revalidate = 600;
 
@@ -85,6 +85,17 @@ export default async function VacancyPage(props: { params: Promise<{ slug: strin
         {vacancyTypeLabel(vacancy.type)} · {vacancy.location}
         {vacancy.deadline && <> · Apply by {formatDate(vacancy.deadline)}</>}
       </p>
+
+      {vacancy.attachmentUrl && (
+        <a
+          href={vacancy.attachmentUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-4 inline-flex items-center gap-2 rounded-md border bg-card px-4 py-2 text-sm font-medium transition-colors hover:border-primary/40 hover:text-primary"
+        >
+          <Download className="h-4 w-4" /> Download the full call (PDF)
+        </a>
+      )}
 
       <RichTextContent html={vacancy.description} className="prose prose-neutral dark:prose-invert mt-8 max-w-none" />
 

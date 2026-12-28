@@ -5,6 +5,7 @@ import { useActionState, useState } from "react";
 import { saveVacancy } from "@/lib/actions/careers";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { UploadField } from "@/components/upload-field";
 import { Field, FormError } from "@/components/admin/field";
 import { SubmitButton } from "@/components/admin/submit-button";
 import { RichTextEditor } from "@/components/rich-text/editor";
@@ -56,6 +57,14 @@ export function VacancyForm({ vacancy, forms }: { vacancy?: Vacancy; forms: { id
       <Field label="Description" name="description" state={state}>
         <RichTextEditor name="description" defaultValue={vacancy?.description} />
       </Field>
+
+      <UploadField
+        name="attachmentUrl"
+        folder="safe-africa/vacancies"
+        label="Attached document (PDF flyer, optional)"
+        accept=".pdf,.doc,.docx"
+        defaultUrl={vacancy?.attachmentUrl ?? undefined}
+      />
 
       <Field label="Status" name="status" state={state}>
         <select id="status" name="status" defaultValue={vacancy?.status ?? "DRAFT"} className="h-9 w-full max-w-48 rounded-md border border-input bg-transparent px-3 text-sm">
